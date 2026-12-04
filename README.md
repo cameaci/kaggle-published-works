@@ -1,83 +1,77 @@
-# Kaggle Published Works
+# Data Science and Research Portfolio
 
-A curated collection of published Kaggle datasets, reproducible data pipelines, exploratory notebooks and independent research. Each item here has already been published on Kaggle, and the files in this repository match the published versions.
+Public datasets, reproducible data pipelines, notebooks and independent research. Each project has its own page with the questions it asks, charts taken from its executed notebook, the code to reproduce it and an honest list of limitations. Notebooks are readable directly on GitHub, and Kaggle is an optional second home for the same work rather than a requirement.
 
 Kaggle profile: [kaggle.com/zehrakamaci](https://www.kaggle.com/zehrakamaci)
 
-## Datasets
+## Projects
 
-| Dataset | Coverage | Source | Version | Licence | Links |
-|---|---|---|---|---|---|
-| **Global Electricity and Economic Development**. An annual panel joining electricity generation, capacity and emissions to six World Bank development indicators. 5,287 rows and 27 columns. | 209 countries and economies, 2000 to 2025 | Ember, Yearly Electricity Data; World Bank, World Development Indicators | Kaggle v3 (data unchanged since v1) | Data CC BY 4.0; Python code MIT | [Kaggle](https://www.kaggle.com/datasets/zehrakamaci/global-electricity-economic-development) · [Folder](datasets/global-electricity-economic-development/) |
-| **Great Britain Road Accidents (2021 to 2025)**. A collision-level table of police-reported injury collisions with vehicle and casualty counts. 513,801 rows and 35 columns. | Great Britain, 2021 to 2025 | UK Department for Transport, STATS19 road safety open data | Kaggle v2 | Open Government Licence v3.0 | [Kaggle](https://www.kaggle.com/datasets/zehrakamaci/great-britain-road-accidents-2021-2025) · [Folder](datasets/great-britain-road-accidents-2021-2025/) |
-| **US Bank Failures & Call Reports 2001-2026**. A quarterly panel of FDIC Call Report data linked to recorded bank closures, with one-year and two-year failure labels. 714,976 rows and 47 columns. | United States and territories, quarterly reports from 2001 to 2026, 574 recorded failures | FDIC BankFind Suite API | Kaggle v2 | No formal licence from the FDIC; reuse with credit to the dataset and the FDIC | [Kaggle](https://www.kaggle.com/datasets/zehrakamaci/us-bank-failures-call-reports-2001-2026) · [Folder](datasets/us-bank-failures-call-reports-2001-2026/) |
+### Global Electricity and Economic Development
 
-The Great Britain CSV (about 124 MB) and the FDIC main table (about 70 MB) are hosted on Kaggle only. Their folders hold the Data Cards, build code, metadata and notebooks, with download instructions and the published SHA-256 hashes.
+[![Real GDP against power-sector emissions for five countries](datasets/global-electricity-economic-development/figures/gdp_vs_power_emissions.png)](datasets/global-electricity-economic-development/)
 
-## Notebooks
+An annual panel that joins Ember's electricity statistics to six World Bank development indicators: 5,287 rows for 209 countries and economies from 2000 to 2025. The starter notebook asks whether richer countries have cleaner electricity and which economies have grown while their power-sector emissions fell.
 
-Notebooks that belong to a dataset are kept in that dataset's folder.
+- [Project page](datasets/global-electricity-economic-development/) · [Notebook](datasets/global-electricity-economic-development/starter_notebook.ipynb) · [Data Card](datasets/global-electricity-economic-development/DATA_CARD.md)
+- **Data:** the CSV is in the project folder (about 1 MB). No account needed.
+- **Source and licence:** Ember and the World Bank. Data CC BY 4.0, code MIT.
+- Optional: [Kaggle dataset](https://www.kaggle.com/datasets/zehrakamaci/global-electricity-economic-development) · [Kaggle notebook](https://www.kaggle.com/code/zehrakamaci/electricity-and-economic-development-starter)
 
-| Notebook | Dataset | Version | Links |
+### Great Britain Road Accidents (2021 to 2025)
+
+[![Collisions by severity and year, and the share recorded through injury-based reporting](datasets/great-britain-road-accidents-2021-2025/figures/severity_and_reporting_system.png)](datasets/great-britain-road-accidents-2021-2025/)
+
+A collision-level table of 513,801 police-reported injury collisions in Great Britain, built from the Department for Transport's STATS19 data. The starter notebook checks coverage and missing values and shows why year-on-year severity counts are not directly comparable: the share of collisions recorded through injury-based reporting rose from 49.62% in 2021 to 86.53% in 2025.
+
+- [Project page](datasets/great-britain-road-accidents-2021-2025/) · [Notebook](datasets/great-britain-road-accidents-2021-2025/gb_road_accidents_2021_2025_starter.ipynb) · [Data Card](datasets/great-britain-road-accidents-2021-2025/DATA_CARD.md)
+- **Data:** a 124 MB CSV attached to a [GitHub Release](https://github.com/cameaci/kaggle-published-works/releases/tag/gb-road-accidents-2021-2025-data-v2), with its SHA-256 hash. No account needed.
+- **Source and licence:** UK Department for Transport. Open Government Licence v3.0.
+- Optional: [Kaggle dataset](https://www.kaggle.com/datasets/zehrakamaci/great-britain-road-accidents-2021-2025) · [Kaggle notebook](https://www.kaggle.com/code/zehrakamaci/great-britain-road-accidents-2021-2025-starter)
+
+### US Bank Failures & Call Reports 2001-2026
+
+[![Failures and the number of BankFind filers by year](datasets/us-bank-failures-call-reports-2001-2026/figures/failures_and_filers_over_time.png)](datasets/us-bank-failures-call-reports-2001-2026/)
+
+A quarterly panel of FDIC Call Report data linked to 574 recorded bank closures, with three notebooks on whether a model trained before a crisis could rank the banks that failed in 2008 and in 2023. The recent backtest rests on only 13 failed banks, and the notebooks conclude that it does not support a robust ranking of the two models.
+
+- [Project page](datasets/us-bank-failures-call-reports-2001-2026/) · Notebooks: [1 The two crises](datasets/us-bank-failures-call-reports-2001-2026/notebooks/01_two_crises_eda.ipynb), [2 Backtests](datasets/us-bank-failures-call-reports-2001-2026/notebooks/02_crisis_backtest.ipynb), [3 Calibration and rankings](datasets/us-bank-failures-call-reports-2001-2026/notebooks/03_calibration_early_warning.ipynb) · [Data Card](datasets/us-bank-failures-call-reports-2001-2026/DATA_CARD.md)
+- **Data:** not redistributed here, because the FDIC publishes no formal licence. The project page explains how to build the tables from the FDIC's own API with the included pipeline, which needs no account.
+- **Source and licence:** FDIC BankFind Suite API. No formal licence from the FDIC.
+- Optional: [Kaggle dataset](https://www.kaggle.com/datasets/zehrakamaci/us-bank-failures-call-reports-2001-2026) · Kaggle notebooks [1](https://www.kaggle.com/code/zehrakamaci/us-bank-failures-through-fdic-call-reports), [2](https://www.kaggle.com/code/zehrakamaci/backtesting-bank-failures-in-2008-and-2023), [3](https://www.kaggle.com/code/zehrakamaci/bank-failure-risk-calibration-and-rankings)
+
+## Access without Kaggle
+
+| Project | Notebook readable on GitHub | Data without a Kaggle account | Notebook ran locally |
 |---|---|---|---|
-| Electricity and Economic Development Starter | Global Electricity and Economic Development | v1 | [Kaggle](https://www.kaggle.com/code/zehrakamaci/electricity-and-economic-development-starter) · [File](datasets/global-electricity-economic-development/starter_notebook.ipynb) |
-| Great Britain Road Accidents 2021-2025 Starter | Great Britain Road Accidents (2021 to 2025) | v2 | [Kaggle](https://www.kaggle.com/code/zehrakamaci/great-britain-road-accidents-2021-2025-starter) · [File](datasets/great-britain-road-accidents-2021-2025/gb_road_accidents_2021_2025_starter.ipynb) |
-| US Bank Failures Through FDIC Call Reports | US Bank Failures & Call Reports 2001-2026 | v2 | [Kaggle](https://www.kaggle.com/code/zehrakamaci/us-bank-failures-through-fdic-call-reports) · [File](datasets/us-bank-failures-call-reports-2001-2026/notebooks/01_two_crises_eda.ipynb) |
-| Backtesting Bank Failures in 2008 and 2023 | US Bank Failures & Call Reports 2001-2026 | v2 | [Kaggle](https://www.kaggle.com/code/zehrakamaci/backtesting-bank-failures-in-2008-and-2023) · [File](datasets/us-bank-failures-call-reports-2001-2026/notebooks/02_crisis_backtest.ipynb) |
-| Bank Failure Risk: Calibration and Rankings | US Bank Failures & Call Reports 2001-2026 | v2 | [Kaggle](https://www.kaggle.com/code/zehrakamaci/bank-failure-risk-calibration-and-rankings) · [File](datasets/us-bank-failures-call-reports-2001-2026/notebooks/03_calibration_early_warning.ipynb) |
+| Global Electricity and Economic Development | Yes | In the repository | Yes |
+| Great Britain Road Accidents | Yes | GitHub Release asset | Yes |
+| US Bank Failures & Call Reports | Yes (three notebooks) | Build from the FDIC API; tables not hosted here | Yes, using the published tables |
 
-There are no standalone notebooks yet. They will be listed here and kept under `notebooks/`.
+"Ran locally" means the notebook was executed from a clean copy on 4 December 2026 and its printed outputs and tables matched the saved ones. Each project page gives the details.
 
-## Independent research
+## Standalone notebooks and research
 
-No independent research has been published yet. Published studies will be listed here and kept under `research/`.
+There are no standalone notebooks or independent research papers yet. They will be listed here and kept under `notebooks/` and `research/`.
 
-## Data sources and licensing
+## Licensing
 
-Datasets are built from openly licensed sources. Redistribution rights are checked before a dataset is built, and every dataset credits its sources and keeps their licence terms. Each publication has its own licence, which is set out in its folder and on its Kaggle page. There is no blanket licence for this repository. See [LICENSING.md](LICENSING.md).
+Each project has its own licence, set out on its page. There is no blanket licence for this repository. See [LICENSING.md](LICENSING.md).
 
 ## Reproducibility and validation
 
-- Every dataset has a build script that downloads the sources, reshapes them and runs validation checks.
+- Every dataset has build code that downloads the sources, reshapes them and runs validation checks.
 - Source snapshot dates and hashes are recorded, because publishers revise historical values.
 - Each dataset has a Data Card with column definitions, units, coverage and known limitations.
-- Source values are copied as published. Any transformation is documented.
-- Datasets are reviewed independently before publication, and the published files are checked against the reviewed originals by SHA-256 hash.
+- Source values are copied as published, and any transformation is documented.
+- Charts on the project pages are extracted unchanged from the notebooks' saved outputs.
+- Each project page states its review status, because the evidence differs between projects.
 
-The full process is in [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Accessing and downloading datasets
-
-From Kaggle, using the [Kaggle command line tool](https://github.com/Kaggle/kaggle-cli) with your own credentials:
-
-```sh
-pip install kaggle
-kaggle datasets download zehrakamaci/global-electricity-economic-development --unzip
-kaggle datasets download zehrakamaci/great-britain-road-accidents-2021-2025 --unzip
-```
-
-From Python, using `kagglehub`:
-
-```python
-import kagglehub
-
-path = kagglehub.dataset_download("zehrakamaci/global-electricity-economic-development")
-print(path)
-```
-
-From this repository, clone it and open a dataset's folder. The electricity CSV is included. Larger files are hosted on Kaggle, and the folder's README explains how to download them.
-
-```sh
-git clone https://github.com/cameaci/kaggle-published-works.git
-cd kaggle-published-works/datasets/global-electricity-economic-development
-```
-
-Check the licence and attribution terms in the folder before reusing a dataset.
+The publication process is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Repository layout
 
 ```
-datasets/    Approved dataset releases, one folder each
+datasets/    One folder per project: README, Data Card, notebooks, figures, code
 notebooks/   Standalone notebooks
 research/    Independent research
 ```

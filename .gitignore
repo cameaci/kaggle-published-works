@@ -25,6 +25,13 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
+# Downloaded data (use the release assets or build from source; never commit)
+datasets/great-britain-road-accidents-2021-2025/*.csv
+datasets/us-bank-failures-call-reports-2001-2026/data/
+datasets/us-bank-failures-call-reports-2001-2026/notebooks/data/
+datasets/us-bank-failures-call-reports-2001-2026/pipeline/data/
+datasets/us-bank-failures-call-reports-2001-2026/*.parquet
+
 # Jupyter
 .ipynb_checkpoints/
 **/.ipynb_checkpoints/
