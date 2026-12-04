@@ -6,15 +6,23 @@ Kaggle profile: [kaggle.com/zehrakamaci](https://www.kaggle.com/zehrakamaci)
 
 ## Datasets
 
-| Dataset | Description | Links |
-|---|---|---|
-| Global Electricity and Economic Development | Annual panel combining Ember electricity statistics with six World Bank development indicators. 5,287 rows and 27 columns for 209 countries and economies, 2000 to 2025. | [Kaggle](https://www.kaggle.com/datasets/zehrakamaci/global-electricity-economic-development) · [Files and Data Card](datasets/global-electricity-economic-development/) · [Original repository](https://github.com/cameaci/global-electricity-economic-development) |
+| Dataset | Coverage | Source | Version | Licence | Links |
+|---|---|---|---|---|---|
+| **Global Electricity and Economic Development**. An annual panel joining electricity generation, capacity and emissions to six World Bank development indicators. 5,287 rows and 27 columns. | 209 countries and economies, 2000 to 2025 | Ember, Yearly Electricity Data; World Bank, World Development Indicators | Kaggle v3 (data unchanged since v1) | Data CC BY 4.0; Python code MIT | [Kaggle](https://www.kaggle.com/datasets/zehrakamaci/global-electricity-economic-development) · [Folder](datasets/global-electricity-economic-development/) |
+| **Great Britain Road Accidents (2021 to 2025)**. A collision-level table of police-reported injury collisions with vehicle and casualty counts. 513,801 rows and 35 columns. | Great Britain, 2021 to 2025 | UK Department for Transport, STATS19 road safety open data | Kaggle v2 | Open Government Licence v3.0 | [Kaggle](https://www.kaggle.com/datasets/zehrakamaci/great-britain-road-accidents-2021-2025) · [Folder](datasets/great-britain-road-accidents-2021-2025/) |
+
+The Great Britain CSV is about 124 MB, so it is hosted on Kaggle only. Its folder holds the Data Card, build script, metadata and notebook, with download instructions and the published SHA-256 hash.
 
 ## Notebooks
 
-| Notebook | Dataset | Links |
-|---|---|---|
-| Electricity and Economic Development Starter | Global Electricity and Economic Development | [Kaggle](https://www.kaggle.com/code/zehrakamaci/electricity-and-economic-development-starter) · [Notebook file](datasets/global-electricity-economic-development/starter_notebook.ipynb) |
+Notebooks that belong to a dataset are kept in that dataset's folder.
+
+| Notebook | Dataset | Version | Links |
+|---|---|---|---|
+| Electricity and Economic Development Starter | Global Electricity and Economic Development | v1 | [Kaggle](https://www.kaggle.com/code/zehrakamaci/electricity-and-economic-development-starter) · [File](datasets/global-electricity-economic-development/starter_notebook.ipynb) |
+| Great Britain Road Accidents 2021-2025 Starter | Great Britain Road Accidents (2021 to 2025) | v2 | [Kaggle](https://www.kaggle.com/code/zehrakamaci/great-britain-road-accidents-2021-2025-starter) · [File](datasets/great-britain-road-accidents-2021-2025/gb_road_accidents_2021_2025_starter.ipynb) |
+
+There are no standalone notebooks yet. They will be listed here and kept under `notebooks/`.
 
 ## Independent research
 
@@ -27,7 +35,7 @@ Datasets are built from openly licensed sources. Redistribution rights are check
 ## Reproducibility and validation
 
 - Every dataset has a build script that downloads the sources, reshapes them and runs validation checks.
-- Source snapshot dates are recorded, because publishers revise historical values.
+- Source snapshot dates and hashes are recorded, because publishers revise historical values.
 - Each dataset has a Data Card with column definitions, units, coverage and known limitations.
 - Source values are copied as published. Any transformation is documented.
 - Datasets are reviewed independently before publication, and the published files are checked against the reviewed originals by SHA-256 hash.
@@ -41,6 +49,7 @@ From Kaggle, using the [Kaggle command line tool](https://github.com/Kaggle/kagg
 ```sh
 pip install kaggle
 kaggle datasets download zehrakamaci/global-electricity-economic-development --unzip
+kaggle datasets download zehrakamaci/great-britain-road-accidents-2021-2025 --unzip
 ```
 
 From Python, using `kagglehub`:
@@ -52,7 +61,7 @@ path = kagglehub.dataset_download("zehrakamaci/global-electricity-economic-devel
 print(path)
 ```
 
-From this repository, clone it and open the dataset's folder:
+From this repository, clone it and open a dataset's folder. The electricity CSV is included. Larger files are hosted on Kaggle, and the folder's README explains how to download them.
 
 ```sh
 git clone https://github.com/cameaci/kaggle-published-works.git
