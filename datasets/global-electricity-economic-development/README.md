@@ -107,3 +107,5 @@ The MIT licence covers the original Python in `build_dataset.py` and the origina
 ## Optional Kaggle publication
 
 The same dataset and notebook are also published on Kaggle: [dataset](https://www.kaggle.com/datasets/zehrakamaci/global-electricity-economic-development) · [notebook](https://www.kaggle.com/code/zehrakamaci/electricity-and-economic-development-starter). The original standalone repository is [cameaci/global-electricity-economic-development](https://github.com/cameaci/global-electricity-economic-development).
+
+The Kaggle page has an expected update frequency of Never and a description for every one of its 27 columns, and its usability score is 10.00 (1.0 in `kaggle datasets list --mine`, checked on 4 December 2026). The column descriptions were entered in the Kaggle web editor, using wording taken from the Columns table in `DATA_CARD.md`, because the Kaggle API does not apply them. No data file was changed, and no new dataset version was created.

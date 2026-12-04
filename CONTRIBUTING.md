@@ -43,7 +43,7 @@ Verified on 4 December 2026 for the baby names dataset. Do not rely on the Kaggl
 
 1. Open the dataset's Data tab and select the CSV in the Data Explorer.
 2. In the Detail view, click the pencil beside "About this file". Not the filter control above the table, which only selects columns.
-3. Type a description in each "Please enter a description" box, in column order, using the wording in `dataset-metadata.json`. Click Save.
+3. The editor shows only the columns currently selected, and the default selection is 10. Before editing, use "Change displayed columns", choose Select all and click Apply, so that every column has an input box. Type a description in each "Please enter a description" box, in column order, using the wording in `dataset-metadata.json`. Click Save.
 4. For provenance, scroll to the Metadata section and click Edit beside Provenance. Fill in Collection Methodology and click Save.
 5. For the cover image, open the Settings tab and click Edit Image. Upload a PNG, JPG or WebP (the header is 564 by 284 pixels). Check the header and thumbnail crops, click Save in the dialog, then click Save Changes on the Settings page.
 
