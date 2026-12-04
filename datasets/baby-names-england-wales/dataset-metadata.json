@@ -1,0 +1,83 @@
+{
+  "title": "30 Years of Baby Names: England & Wales",
+  "id": "zehrakamaci/baby-names-england-wales",
+  "subtitle": "Every published first name for babies born 1996–2025, from ONS records",
+  "description": "Baby names given to live births registered in England and Wales, 1996–2025, from the Office for National Statistics workbook *Baby names in England and Wales: 1996 to 2025* (released 9 July 2026), reshaped into one tidy table: 363,706 rows, one per name, sex and year.\n\nNames are exact spellings, so 'Mohammed' and 'Muhammad' are counted separately. ONS redacts counts of 2 or fewer. A name missing from a year has no published count: it may have had no recorded births or fewer than 3, and the workbook does not distinguish the two. Absence is not zero. Scotland and Northern Ireland publish their own statistics and are not included.\n\n**Source and licence:** Office for National Statistics, © Crown copyright 2026, licensed under the Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Attribution: *Source: Office for National Statistics licensed under the Open Government Licence v3.0.* This dataset is a reshaped version of the original; it is not endorsed by ONS. See DATA_CARD.md.",
+  "licenses": [
+    {
+      "name": "other"
+    }
+  ],
+  "keywords": [
+    "united kingdom",
+    "demographics",
+    "beginner",
+    "data visualization"
+  ],
+  "expectedUpdateFrequency": "never",
+  "userSpecifiedSources": "Office for National Statistics, Baby names in England and Wales: 1996 to 2025 (babynames1996to2025.xlsx, released 9 July 2026; retrieved 4 December 2026), https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/babynamesinenglandandwalesfrom1996. Open Government Licence v3.0. Crown copyright 2026.",
+  "resources": [
+    {
+      "path": "baby_names_1996_2025.csv",
+      "description": "Tidy table of published baby names in England and Wales, one row per name, sex and year, 1996–2025.",
+      "schema": {
+        "fields": [
+          {
+            "name": "name",
+            "title": "First name exactly as spelled at birth registration (ONS counts different spellings separately).",
+            "description": "First name exactly as spelled at birth registration (ONS counts different spellings separately).",
+            "type": "string"
+          },
+          {
+            "name": "sex",
+            "title": "'girl' (ONS Table 1) or 'boy' (ONS Table 2).",
+            "description": "'girl' (ONS Table 1) or 'boy' (ONS Table 2).",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "title": "Calendar year in which the births occurred, 1996–2025.",
+            "description": "Calendar year in which the births occurred, 1996–2025.",
+            "type": "numeric"
+          },
+          {
+            "name": "count",
+            "title": "Number of live births given this name in the year, as published (always 3 or more; smaller counts are redacted by ONS).",
+            "description": "Number of live births given this name in the year, as published (always 3 or more; smaller counts are redacted by ONS).",
+            "type": "numeric"
+          },
+          {
+            "name": "rank",
+            "title": "Rank published by ONS for this name, sex and year (1 = most popular; tied counts share a rank).",
+            "description": "Rank published by ONS for this name, sex and year (1 = most popular; tied counts share a rank).",
+            "type": "numeric"
+          },
+          {
+            "name": "name_length",
+            "title": "Number of characters in the name as published, including any hyphens, apostrophes or spaces. Derived in this dataset.",
+            "description": "Number of characters in the name as published, including any hyphens, apostrophes or spaces. Derived in this dataset.",
+            "type": "numeric"
+          },
+          {
+            "name": "decade",
+            "title": "Decade of the year, e.g. '1990s'. Derived in this dataset.",
+            "description": "Decade of the year, e.g. '1990s'. Derived in this dataset.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "build_dataset.py",
+      "description": "Script that downloads the ONS workbook, reshapes and validates it, and writes the CSV and the Kaggle metadata file."
+    },
+    {
+      "path": "DATA_CARD.md",
+      "description": "Data card: source, licence and attribution, coverage, method, validation and limitations."
+    },
+    {
+      "path": "starter_notebook.ipynb",
+      "description": "Short starter notebook with three charts: name popularity over time, top names, and changes across decades."
+    }
+  ]
+}

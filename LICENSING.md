@@ -23,10 +23,13 @@ Redistribution rights are checked before any dataset is built, and the result is
 | [Global Electricity and Economic Development](datasets/global-electricity-economic-development/) | CC BY 4.0 | MIT (Python in `build_dataset.py` and notebook code cells) | Ember and the World Bank, as credited in the publication's `LICENSE` and `DATA_CARD.md` |
 | [Great Britain Road Accidents (2021 to 2025)](datasets/great-britain-road-accidents-2021-2025/) | Open Government Licence v3.0 | No licence declared; rights reserved by the owner | UK Department for Transport, STATS19 road safety open data. Contains public sector information licensed under the Open Government Licence v3.0. Crown copyright. |
 | [US Bank Failures & Call Reports 2001-2026](datasets/us-bank-failures-call-reports-2001-2026/) | No formal licence from the FDIC. The panel structure, cleaning and labels may be used, shared and adapted for any purpose, including commercially, with credit to the dataset and the FDIC. | No licence declared; rights reserved by the owner | Federal Deposit Insurance Corporation (FDIC), BankFind Suite API (Institutions, Financials and Failures). The FDIC does not endorse this derived panel. |
+| [30 Years of Baby Names: England & Wales](datasets/baby-names-england-wales/) | Open Government Licence v3.0 | No licence declared; rights reserved by the owner | Office for National Statistics, *Baby names in England and Wales: 1996 to 2025*. Source: Office for National Statistics licensed under the Open Government Licence v3.0. Crown copyright 2026. ONS does not endorse this reshaped version. |
 
 For the electricity publication the owner reserves rights in the original prose and figures. Source data and other third-party material keep their existing licences. For the Great Britain publication, the licence for the data is stated in its Data Card and on its Kaggle page. Its build script and notebook have no separate licence.
 
 For the FDIC publication, the FDIC makes the underlying data publicly available but publishes no formal licence for it, and Kaggle lists the licence as "Other". The terms above are those stated on the Kaggle page. Its pipeline code and notebooks have no separate licence.
+
+For the baby names publication, the data licence is stated in its Data Card and on its Kaggle page, where the licence field reads "Other" and the Open Government Licence v3.0 terms are in the description. Its build script and notebook have no separate licence. The CSV (about 12 MB) is stored in the project folder.
 
 The Great Britain CSV and the FDIC main table are not stored in this repository because of their size. They are distributed on Kaggle under the terms above.
 

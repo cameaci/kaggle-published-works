@@ -39,6 +39,17 @@ A quarterly panel of FDIC Call Report data linked to 574 recorded bank closures,
 - **Source and licence:** FDIC BankFind Suite API. No formal licence from the FDIC.
 - Optional: [Kaggle dataset](https://www.kaggle.com/datasets/zehrakamaci/us-bank-failures-call-reports-2001-2026) · Kaggle notebooks [1](https://www.kaggle.com/code/zehrakamaci/us-bank-failures-through-fdic-call-reports), [2](https://www.kaggle.com/code/zehrakamaci/backtesting-bank-failures-in-2008-and-2023), [3](https://www.kaggle.com/code/zehrakamaci/bank-failure-risk-calibration-and-rankings)
 
+### 30 Years of Baby Names: England & Wales
+
+[![Six names, 1996 to 2025](datasets/baby-names-england-wales/figures/six_names_1996_2025.png)](datasets/baby-names-england-wales/)
+
+A tidy table of first names given to live births in England and Wales from 1996 to 2025: 363,706 rows, one for each name, sex and year, from the Office for National Statistics. ONS redacts counts of 2 or fewer, so a missing name-year has no published count and is not a zero. The starter notebook charts name popularity over time, the top names of 2025 and each decade's favourites.
+
+- [Project page](datasets/baby-names-england-wales/) · [Notebook](datasets/baby-names-england-wales/starter_notebook.ipynb) · [Data Card](datasets/baby-names-england-wales/DATA_CARD.md)
+- **Data:** the CSV is in the project folder (about 12 MB), with its SHA-256 hash. No account needed.
+- **Source and licence:** Office for National Statistics. Open Government Licence v3.0.
+- Optional: [Kaggle dataset](https://www.kaggle.com/datasets/zehrakamaci/baby-names-england-wales) · [Kaggle notebook](https://www.kaggle.com/code/zehrakamaci/baby-names-england-and-wales-1996-2025-starter)
+
 ## Access without Kaggle
 
 | Project | Notebook readable on GitHub | Data without a Kaggle account | Notebook ran locally |
