@@ -2,7 +2,7 @@
 
 A quarterly panel of FDIC Call Report data for every institution in the FDIC BankFind Suite, linked to the bank closures the FDIC has recorded, with one-year and two-year closure labels where they can be observed. Three notebooks use it to ask whether a model trained before a banking crisis could rank the banks that failed during it, across the 2008 crisis and the 2023 failures.
 
-The notebooks, charts, pipeline code and Data Card are all in this folder and can be read on GitHub. **The data tables themselves are not redistributed here** (see [Data access](#data-access)), so running the notebooks needs a local copy that you build from the FDIC's own API.
+The notebooks, charts, pipeline code and Data Card are all in this folder and can be read on GitHub. The two data tables are GitHub Release downloads (see [Data access](#data-access)), so the notebooks run without a Kaggle account.
 
 ![Failures and the number of BankFind filers by year](figures/failures_and_filers_over_time.png)
 
@@ -65,55 +65,72 @@ The [Data Card](DATA_CARD.md) has the full label definition, column dictionary a
 | [`figures/`](figures/) | Charts extracted unchanged from the notebooks' saved outputs |
 | [`pipeline/`](pipeline/) | The builder (`build_panel.py`, `fdic_client.py`, `schema.py`), the modelling helper and the 15 regression tests |
 | [`requirements.txt`](requirements.txt) | Python packages for the notebooks and the pipeline |
+| Release assets: `fact_bank_quarter.parquet`, `dim_bank.parquet` | The two data tables |
 | [`dataset-metadata.json`](dataset-metadata.json) | The metadata submitted to Kaggle |
 
 Notebook 1 says the pipeline code is not published. That text is unchanged from the Kaggle version, and the code is included here in `pipeline/`.
 
 ## Data access
 
-The FDIC makes the underlying data publicly available through the BankFind Suite API but publishes no formal licence for it and makes no statement either granting or restricting reuse. Public availability does not establish a right to redistribute, so this repository does not host the two data tables. The route that needs no one's permission and no Kaggle account is to build them from the FDIC's own API with the pipeline in this folder.
+No account or credentials are needed. The two tables are too large to commit, so they are attached to a versioned [GitHub Release](https://github.com/cameaci/kaggle-published-works/releases/tag/us-bank-failures-fdic-data-v2). Their SHA-256 hashes match the tables published on Kaggle and the ones the notebooks were saved with:
 
-**Build the tables from the FDIC API**
+```
+2b975c5d41b0c0036689ae199581e99cc97a978e6556d28fe3bb1c6c9d6b08c4  fact_bank_quarter.parquet  (69,851,462 bytes)
+25e0c5ffd65595ab1c2d75aa960da46f21a7207c3a97977542d6a963499a4b52  dim_bank.parquet  (605,881 bytes)
+```
 
 ```sh
 git clone https://github.com/cameaci/kaggle-published-works.git
 cd kaggle-published-works/datasets/us-bank-failures-call-reports-2001-2026
+mkdir -p notebooks/data && cd notebooks/data
+for f in fact_bank_quarter dim_bank; do
+  curl -L -O https://github.com/cameaci/kaggle-published-works/releases/download/us-bank-failures-fdic-data-v2/$f.parquet
+done
+shasum -a 256 *.parquet    # compare with the hashes above
+cd ../..
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+cd notebooks && jupyter lab
+```
+
+The downloaded files are ignored by Git.
+
+**Why redistribution is permitted.** The FDIC publishes its BankFind data in the Data.gov catalogue under the US Public Domain label. Four FDIC records (Bank Failures and Assistance Data, Institution Financial and Regulatory Data, FDIC Banking Demographic and Headquarter Locations, and FDIC Institutions Name and Location) each state that the distribution "may be copied, published, distributed, transmitted, cited, and adapted consistent with the stated license" and list the use restriction as "Unrestricted". They are linked in [LICENSING.md](../../LICENSING.md). The pipeline pulls three endpoints:
+
+| Endpoint used | Covered by |
+|---|---|
+| `failures` | The failures record lists `https://api.fdic.gov/banks/failures` itself |
+| `institutions` | The demographic and headquarter locations record lists `https://api.fdic.gov/banks/institutions/` itself |
+| `financials` | The financial and regulatory record covers the same dataset, but it lists a CSV report rather than this API URL |
+
+The `financials` row is an inference. I confirmed that `api.fdic.gov/banks/financials` and the `banks.data.fdic.gov/api/financials` address used by the pipeline return the same index, but the catalogue does not name the endpoint. The records were read on 4 December 2026. Credit the FDIC when you reuse the tables. The FDIC does not endorse this derived panel.
+
+**Rebuild from the FDIC API instead.** The pipeline in `pipeline/` pulls the three endpoints (no key is needed) and rebuilds both tables:
+
+```sh
 cd pipeline
-python - <<'PY'
+python - <<'EOF'
 from pathlib import Path
 from projects.finance_opp08_fdic.build_panel import build_and_save_panel
 
 build_and_save_panel(Path("../data"), Path("../data/data_manifest.json"), pull_if_missing=True)
-PY
+EOF
 ```
 
-This pulls three public FDIC endpoints (no key is needed) into `data/raw` and writes `data/processed/fact_bank_quarter.parquet` and `data/processed/dim_bank.parquet`. The builder is the one that produced the published tables, but this exact command was not re-run when this page was prepared. The FDIC serves the latest revised reports, so a new pull will differ from the November 2026 snapshot that the notebooks' saved numbers describe.
+This writes `data/processed/fact_bank_quarter.parquet` and `data/processed/dim_bank.parquet`. The builder is the one that produced the published tables, but this exact command was not re-run when this page was prepared. The FDIC serves the latest revised reports, so a new pull will differ from the November 2026 snapshot that the notebooks' saved numbers describe. Copy the two files from `data/processed/` into `notebooks/data/` to use them with the notebooks.
 
-**Use the published snapshot instead.** The identical tables from this release are available on Kaggle, which needs a free account. Their published SHA-256 hashes are:
-
-```
-2b975c5d41b0c0036689ae199581e99cc97a978e6556d28fe3bb1c6c9d6b08c4  fact_bank_quarter.parquet
-25e0c5ffd65595ab1c2d75aa960da46f21a7207c3a97977542d6a963499a4b52  dim_bank.parquet
-```
-
-```sh
-kaggle datasets download zehrakamaci/us-bank-failures-call-reports-2001-2026 --unzip
-```
+**Kaggle alternative.** `kaggle datasets download zehrakamaci/us-bank-failures-call-reports-2001-2026 --unzip` fetches the same files.
 
 ## Run the notebooks
 
-Point the notebooks at the folder that holds both parquet files, then start Jupyter from `notebooks/`:
+The notebooks look for the two parquet files in a `data` folder inside the directory Jupyter is started from, which is `notebooks/data` here. To use another folder, set `FDIC_PANEL_DIR` to the folder that holds both files, then start Jupyter from `notebooks/`:
 
 ```sh
 cd notebooks
 FDIC_PANEL_DIR=/path/to/folder/with/parquet/files jupyter lab
 ```
 
-Without the variable, the notebooks look for a `data` folder next to them. The `data/` folders are ignored by Git.
-
-Checked on 4 December 2026, using the published Kaggle tables: all three notebooks ran from clean copies with no errors. Every printed output and table matched the saved outputs, apart from the scikit-learn version line (the saved run used 1.6.1, this check used 1.9.1) and internal object addresses. They produced the same number of figures. Running notebooks 2 and 3 took about two minutes each. To run the pipeline's tests:
+Checked on 4 December 2026, using tables whose hashes match the release assets: all three notebooks ran from clean copies with no errors. Every printed output and table matched the saved outputs, apart from the scikit-learn version line (the saved run used 1.6.1, this check used 1.9.1) and internal object addresses. They produced the same number of figures. Running notebooks 2 and 3 took about two minutes each. To run the pipeline's tests:
 
 ```sh
 cd pipeline
@@ -141,7 +158,7 @@ Version 2 corrected two problems found by a post-publication audit: CBLR zero pl
 
 Source: Federal Deposit Insurance Corporation (FDIC), BankFind Suite API (Institutions, Financials and Failures). Call Report dollar figures are in thousands of US dollars. The FDIC does not endorse this derived panel.
 
-The FDIC does not publish a formal licence for this data. The panel structure, cleaning and labels may be used, shared and adapted for any purpose, including commercially, with credit to this dataset and the FDIC. That statement is the one made on the Kaggle page, and it does not settle the FDIC's own reuse terms, which is why the tables are not hosted here.
+The FDIC's records on Data.gov give the source data US Public Domain terms, with copying, distribution and adaptation permitted (see [Data access](#data-access) and [LICENSING.md](../../LICENSING.md)). The panel structure, cleaning and labels may be used, shared and adapted for any purpose, including commercially, with credit to this dataset and the FDIC. The Kaggle page lists the licence as "Other" and gives the same statement.
 
 No licence is declared for the code in `pipeline/` or for the notebooks, so the owner reserves rights in them. See [LICENSING.md](../../LICENSING.md).
 

@@ -35,8 +35,8 @@ A collision-level table of 513,801 police-reported injury collisions in Great Br
 A quarterly panel of FDIC Call Report data linked to 574 recorded bank closures, with three notebooks on whether a model trained before a crisis could rank the banks that failed in 2008 and in 2023. The recent backtest rests on only 13 failed banks, and the notebooks conclude that it does not support a robust ranking of the two models.
 
 - [Project page](datasets/us-bank-failures-call-reports-2001-2026/) · Notebooks: [1 The two crises](datasets/us-bank-failures-call-reports-2001-2026/notebooks/01_two_crises_eda.ipynb), [2 Backtests](datasets/us-bank-failures-call-reports-2001-2026/notebooks/02_crisis_backtest.ipynb), [3 Calibration and rankings](datasets/us-bank-failures-call-reports-2001-2026/notebooks/03_calibration_early_warning.ipynb) · [Data Card](datasets/us-bank-failures-call-reports-2001-2026/DATA_CARD.md)
-- **Data:** not redistributed here, because the FDIC publishes no formal licence. The project page explains how to build the tables from the FDIC's own API with the included pipeline, which needs no account.
-- **Source and licence:** FDIC BankFind Suite API. No formal licence from the FDIC.
+- **Data:** the two parquet tables (70 MB and 0.6 MB) are attached to a [GitHub Release](https://github.com/cameaci/kaggle-published-works/releases/tag/us-bank-failures-fdic-data-v2), with their SHA-256 hashes. No account needed. The pipeline can also rebuild them from the FDIC's own API.
+- **Source and licence:** FDIC BankFind Suite API. The FDIC's Data.gov records give US Public Domain terms that permit copying, distribution and adaptation (see [LICENSING.md](LICENSING.md)).
 - Optional: [Kaggle dataset](https://www.kaggle.com/datasets/zehrakamaci/us-bank-failures-call-reports-2001-2026) · Kaggle notebooks [1](https://www.kaggle.com/code/zehrakamaci/us-bank-failures-through-fdic-call-reports), [2](https://www.kaggle.com/code/zehrakamaci/backtesting-bank-failures-in-2008-and-2023), [3](https://www.kaggle.com/code/zehrakamaci/bank-failure-risk-calibration-and-rankings)
 
 ### 30 Years of Baby Names: England & Wales
@@ -56,7 +56,7 @@ A tidy table of first names given to live births in England and Wales from 1996 
 |---|---|---|---|
 | Global Electricity and Economic Development | Yes | In the repository | Yes |
 | Great Britain Road Accidents | Yes | GitHub Release asset | Yes |
-| US Bank Failures & Call Reports | Yes (three notebooks) | Build from the FDIC API; tables not hosted here | Yes, using the published tables |
+| US Bank Failures & Call Reports | Yes (three notebooks) | GitHub Release assets | Yes |
 | 30 Years of Baby Names: England & Wales | Yes | In the repository | Yes |
 
 "Ran locally" means the notebook was executed from a clean copy on 4 December 2026 and its printed outputs and tables matched the saved ones. Each project page gives the details.
