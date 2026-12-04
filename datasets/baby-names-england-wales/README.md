@@ -81,7 +81,7 @@ To rebuild from the ONS workbook, run `python build_dataset.py --out-dir rebuild
 
 ## Kaggle metadata
 
-The Kaggle page is set to an expected update frequency of Never, and the tags are europe, demographics, beginner and data visualization. Kaggle did not accept the tag "united kingdom" in `dataset-metadata.json`, so "europe" replaced it on Kaggle. The Kaggle API did not apply the column descriptions and types in the metadata file, so they are documented in the Data Card.
+The Kaggle page has an expected update frequency of Never, a cover image, a description for every file and every column, the source and collection methodology, and the tags europe, demographics, beginner and data visualization. Its usability score is 10.00. Kaggle did not accept the tag "united kingdom" in `dataset-metadata.json`, so "europe" replaced it. The Kaggle API did not apply the column descriptions, so they were entered in the Kaggle web editor with the wording and types in the metadata file. No data file was changed, and no new dataset version was created.
 
 ## Review status
 

@@ -57,6 +57,7 @@ A tidy table of first names given to live births in England and Wales from 1996 
 | Global Electricity and Economic Development | Yes | In the repository | Yes |
 | Great Britain Road Accidents | Yes | GitHub Release asset | Yes |
 | US Bank Failures & Call Reports | Yes (three notebooks) | Build from the FDIC API; tables not hosted here | Yes, using the published tables |
+| 30 Years of Baby Names: England & Wales | Yes | In the repository | Yes |
 
 "Ran locally" means the notebook was executed from a clean copy on 4 December 2026 and its printed outputs and tables matched the saved ones. Each project page gives the details.
 
