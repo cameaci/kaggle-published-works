@@ -68,7 +68,7 @@ The [Data Card](DATA_CARD.md) has the full label definition, column dictionary a
 | Release assets: `fact_bank_quarter.parquet`, `dim_bank.parquet` | The two data tables |
 | [`dataset-metadata.json`](dataset-metadata.json) | The metadata submitted to Kaggle |
 
-Notebook 1 says the pipeline code is not published. That text is unchanged from the Kaggle version, and the code is included here in `pipeline/`.
+On 4 December 2026 one sentence in Notebook 1 that said the pipeline code was not published was changed to link to `pipeline/` here. Nothing else in the notebook changed: code cells, saved outputs and metadata are byte-identical to the previous copy. New SHA-256 of `notebooks/01_two_crises_eda.ipynb`: `ea91418dbdf2087541a52354ce276de9287f617732adfafff2966fc145846044` (was `5099b537…`). The Kaggle copy received the same source as version 3.
 
 ## Data access
 
@@ -101,9 +101,14 @@ The downloaded files are ignored by Git.
 |---|---|
 | `failures` | The failures record lists `https://api.fdic.gov/banks/failures` itself |
 | `institutions` | The demographic and headquarter locations record lists `https://api.fdic.gov/banks/institutions/` itself |
-| `financials` | The financial and regulatory record covers the same dataset, but it lists a CSV report rather than this API URL |
+| `financials` | The Institution Financial and Regulatory Data record (US Public Domain, "Unrestricted"). Its only distribution is the BankFind Financial Reports page, not this API URL; the FDIC's own documentation links the two (see below) |
 
-The `financials` row is an inference. I confirmed that `api.fdic.gov/banks/financials` and the `banks.data.fdic.gov/api/financials` address used by the pipeline return the same index, but the catalogue does not name the endpoint. The records were read on 4 December 2026. Credit the FDIC when you reuse the tables. The FDIC does not endorse this derived panel.
+For `financials`, the direct evidence and the inference are separate:
+
+- **Direct.** The Data.gov record carries the US Public Domain label, "Unrestricted" use and the copy/adapt statement; its distribution is `banks.data.fdic.gov/bankfind-suite/financialreporting/report`. All 26 fields the pipeline requests from `financials` (`CERT`, `REPDTE`, `ASSET` … `NETINC`, listed in `pipeline/projects/finance_opp08_fdic/schema.py`) are defined in the FDIC's official API dictionary for that endpoint ([`risview_properties.yaml`](https://api.fdic.gov/banks/docs/risview_properties.yaml)). 25 of them also appear by the same code in the FDIC's [All Financial Reports](https://api.fdic.gov/banks/docs/All%20Financial%20Reports.xlsx) workbook, whose sheets follow the BankFind Financial Reports sections and include a "Reference-API Variables" sheet; `DEPUNINS` appears only in the API dictionary. `api.fdic.gov/banks/financials` and the `banks.data.fdic.gov/api/financials` address used by the pipeline return the same index.
+- **Inference.** That the record's Public Domain terms extend to the API delivery of the same variables. No FDIC or Data.gov page states this in so many words, and the API documentation carries no licence field of its own.
+
+The records and documentation were read on 4 December 2026. Credit the FDIC when you reuse the tables. The FDIC does not endorse this derived panel.
 
 **Rebuild from the FDIC API instead.** The pipeline in `pipeline/` pulls the three endpoints (no key is needed) and rebuilds both tables:
 
@@ -152,7 +157,7 @@ These come from the Data Card. Read it before modelling.
 
 ## Review status
 
-Version 2 corrected two problems found by a post-publication audit: CBLR zero placeholders stored instead of missing values, and unclipped ratio outliers in the logistic regression. A targeted independent verification of that repair passed the sentinel handling, training-only preprocessing and reliability-plot checks. It also found two wording errors, which were corrected afterwards. A final written recheck of the corrected text was not located when this page was prepared. As part of preparing this repository, the published zero counts and the zero-as-missing sensitivity (0.099 narrowing to 0.055) were reproduced from the published tables.
+Version 2 corrected two problems found by a post-publication audit: CBLR zero placeholders stored instead of missing values, and unclipped ratio outliers in the logistic regression. A targeted independent verification of that repair passed the sentinel handling, training-only preprocessing and reliability-plot checks. It also found two wording errors, which were corrected afterwards. A final scoped independent recheck of the corrected text (percentile timing, non-CBLR zero interpretation, the average-precision sensitivity and the conclusions drawn from them) is **pending**: it was requested on 4 December 2026 but could not run because the reviewer was unavailable. Until it is recorded here, the corrections have not been independently approved. As part of preparing this repository, the published zero counts and the zero-as-missing sensitivity (0.099 narrowing to 0.055) were reproduced from the published tables.
 
 ## Licence and attribution
 
