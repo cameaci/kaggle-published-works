@@ -1,0 +1,57 @@
+Data — Creative Commons Attribution 4.0 International
+
+global_electricity_economics.csv is distributed under CC BY 4.0.
+Licence: https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Ember (2026), Yearly Electricity Data, global file, 1 December 2026.
+https://ember-energy.org/data/yearly-electricity-data/
+
+The World Bank, World Development Indicators, 11 November 2026 update.
+https://databank.worldbank.org/source/world-development-indicators
+Indicators: NY.GDP.MKTP.CD, NY.GDP.PCAP.KD, NY.GDP.MKTP.KD.ZG,
+SP.POP.TOTL, EG.ELC.ACCS.ZS and NV.IND.TOTL.ZS.
+
+Underlying WDI providers include national statistical offices, central banks,
+the OECD and World Bank staff for national accounts, the UN Population
+Division, UN Statistics Division, national statistical offices and Eurostat
+for population, and the World Bank SDG 7.1.1 Electrification Dataset for
+electricity access.
+
+This compilation selects and reshapes Ember measures, removes aggregate
+areas and joins the selected WDI indicators by geographical code and year.
+Retain the source credits and licence notices, link to the licence and
+indicate further changes. Pass the World Bank's attribution requirements
+on to downstream users: https://data.worldbank.org/summary-terms-of-use
+Neither source endorses this compilation.
+
+Original Python and notebook code — MIT License
+
+The MIT License below covers only original Python in build_dataset.py and
+original code in the code cells of starter_notebook.ipynb. All rights in
+original narrative, documentation and figures are reserved, subject to
+applicable law. Data appearing in any file or output retain their data
+licence. Other third-party material retains its existing rights, licence
+terms and attribution requirements.
+
+MIT License
+
+Copyright (c) 2026 cameaci
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

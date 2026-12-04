@@ -1,0 +1,66 @@
+# Credentials and secrets
+kaggle.json
+access_token
+credentials.json
+.env
+.env.*
+*.pem
+*.key
+
+# Raw data caches and local rebuild output
+raw/
+**/raw/
+rebuild/
+**/rebuild/
+cache/
+**/.cache/
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Temporary files and logs
+tmp/
+temp/
+*.tmp
+*.log
+*.swp
+
+# macOS
+.DS_Store
+.AppleDouble
+.Spotlight-V100
+.Trashes
+
+# Internal review reports, private prompts and unpublished work
+review/
+reviews/
+audit/
+audits/
+reports/internal/
+prompts/
+private/
+drafts/
+unpublished/
+*_review_report.*
+*_audit_report.*
+
+# Local development configuration
+.claude/
+.codex/
+.vscode/
+.idea/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+*.local
