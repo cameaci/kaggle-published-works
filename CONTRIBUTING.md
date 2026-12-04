@@ -33,6 +33,24 @@ State review status on each project page and use only what the evidence supports
 
 Improving a Kaggle usability score or descriptive metadata must not trigger a rebuild, a repeat of the review or a change to reviewed data files.
 
+## Setting Kaggle column descriptions and the cover image
+
+Verified on 4 December 2026 for the baby names dataset. Do not rely on the Kaggle API for column descriptions. With Kaggle CLI 2.2.5, `kaggle datasets create` and `kaggle datasets metadata --update` accepted the update frequency, sources, tags and file descriptions, but ignored the `schema` block in `resources`. The live metadata came back with no column descriptions or types. Do not retry the API route. Use the web editor instead, once, after the dataset has been created.
+
+**Authentication.** Sign in to Kaggle in a browser as the dataset owner. The web editor uses that browser session. Credentials, API tokens and cookies are never written to files, scripts or this repository. If a browser-automation tool drives the owner's own signed-in Chrome, the owner approves Chrome's remote-debugging prompt first.
+
+**Steps.**
+
+1. Open the dataset's Data tab and select the CSV in the Data Explorer.
+2. In the Detail view, click the pencil beside "About this file". Not the filter control above the table, which only selects columns.
+3. Type a description in each "Please enter a description" box, in column order, using the wording in `dataset-metadata.json`. Click Save.
+4. For provenance, scroll to the Metadata section and click Edit beside Provenance. Fill in Collection Methodology and click Save.
+5. For the cover image, open the Settings tab and click Edit Image. Upload a PNG, JPG or WebP (the header is 564 by 284 pixels). Check the header and thumbnail crops, click Save in the dialog, then click Save Changes on the Settings page.
+
+These edits do not create a new dataset version, change the data files or change the Kaggle file hashes.
+
+**Check.** Re-read the Data tab for the usability score and the list of pending actions. `kaggle datasets list --mine -s <slug>` shows the score as a fraction. Confirm that the dataset and notebook pages open without signing in. Then record in the project README that the column descriptions were entered in the web editor.
+
 ## Rules for the repository
 
 - Frozen files are not edited after approval. A change to approved data means a new build, a new review and a new version.
