@@ -10,8 +10,9 @@ Kaggle profile: [kaggle.com/zehrakamaci](https://www.kaggle.com/zehrakamaci)
 |---|---|---|---|---|---|
 | **Global Electricity and Economic Development**. An annual panel joining electricity generation, capacity and emissions to six World Bank development indicators. 5,287 rows and 27 columns. | 209 countries and economies, 2000 to 2025 | Ember, Yearly Electricity Data; World Bank, World Development Indicators | Kaggle v3 (data unchanged since v1) | Data CC BY 4.0; Python code MIT | [Kaggle](https://www.kaggle.com/datasets/zehrakamaci/global-electricity-economic-development) · [Folder](datasets/global-electricity-economic-development/) |
 | **Great Britain Road Accidents (2021 to 2025)**. A collision-level table of police-reported injury collisions with vehicle and casualty counts. 513,801 rows and 35 columns. | Great Britain, 2021 to 2025 | UK Department for Transport, STATS19 road safety open data | Kaggle v2 | Open Government Licence v3.0 | [Kaggle](https://www.kaggle.com/datasets/zehrakamaci/great-britain-road-accidents-2021-2025) · [Folder](datasets/great-britain-road-accidents-2021-2025/) |
+| **US Bank Failures & Call Reports 2001-2026**. A quarterly panel of FDIC Call Report data linked to recorded bank closures, with one-year and two-year failure labels. 714,976 rows and 47 columns. | United States and territories, quarterly reports from 2001 to 2026, 574 recorded failures | FDIC BankFind Suite API | Kaggle v2 | No formal licence from the FDIC; reuse with credit to the dataset and the FDIC | [Kaggle](https://www.kaggle.com/datasets/zehrakamaci/us-bank-failures-call-reports-2001-2026) · [Folder](datasets/us-bank-failures-call-reports-2001-2026/) |
 
-The Great Britain CSV is about 124 MB, so it is hosted on Kaggle only. Its folder holds the Data Card, build script, metadata and notebook, with download instructions and the published SHA-256 hash.
+The Great Britain CSV (about 124 MB) and the FDIC main table (about 70 MB) are hosted on Kaggle only. Their folders hold the Data Cards, build code, metadata and notebooks, with download instructions and the published SHA-256 hashes.
 
 ## Notebooks
 
@@ -21,6 +22,9 @@ Notebooks that belong to a dataset are kept in that dataset's folder.
 |---|---|---|---|
 | Electricity and Economic Development Starter | Global Electricity and Economic Development | v1 | [Kaggle](https://www.kaggle.com/code/zehrakamaci/electricity-and-economic-development-starter) · [File](datasets/global-electricity-economic-development/starter_notebook.ipynb) |
 | Great Britain Road Accidents 2021-2025 Starter | Great Britain Road Accidents (2021 to 2025) | v2 | [Kaggle](https://www.kaggle.com/code/zehrakamaci/great-britain-road-accidents-2021-2025-starter) · [File](datasets/great-britain-road-accidents-2021-2025/gb_road_accidents_2021_2025_starter.ipynb) |
+| US Bank Failures Through FDIC Call Reports | US Bank Failures & Call Reports 2001-2026 | v2 | [Kaggle](https://www.kaggle.com/code/zehrakamaci/us-bank-failures-through-fdic-call-reports) · [File](datasets/us-bank-failures-call-reports-2001-2026/notebooks/01_two_crises_eda.ipynb) |
+| Backtesting Bank Failures in 2008 and 2023 | US Bank Failures & Call Reports 2001-2026 | v2 | [Kaggle](https://www.kaggle.com/code/zehrakamaci/backtesting-bank-failures-in-2008-and-2023) · [File](datasets/us-bank-failures-call-reports-2001-2026/notebooks/02_crisis_backtest.ipynb) |
+| Bank Failure Risk: Calibration and Rankings | US Bank Failures & Call Reports 2001-2026 | v2 | [Kaggle](https://www.kaggle.com/code/zehrakamaci/bank-failure-risk-calibration-and-rankings) · [File](datasets/us-bank-failures-call-reports-2001-2026/notebooks/03_calibration_early_warning.ipynb) |
 
 There are no standalone notebooks yet. They will be listed here and kept under `notebooks/`.
 
